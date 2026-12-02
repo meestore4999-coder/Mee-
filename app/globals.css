@@ -2026,3 +2026,19 @@ img,svg,video,canvas{max-width:100%}
 @media(max-width:520px){.mee-products-page .mee-product-fullscreen .record-form>.form-grid{grid-template-columns:1fr!important}}
 .barcode-stock-qty{display:block;color:#0b4f91;font-size:14px;font-weight:850;font-variant-numeric:tabular-nums}
 .barcode-stock-caption{display:block;color:#71839a;font-size:10px;margin-top:2px}
+
+
+/* Sidebar: keep navigation scrollable and Logout fully visible */
+.sidebar{height:100dvh;min-height:0;overflow:hidden}
+.sidebar nav{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding-bottom:14px;scrollbar-width:thin;scrollbar-color:#55718d transparent}
+.sidebar nav::-webkit-scrollbar{width:5px}
+.sidebar nav::-webkit-scrollbar-thumb{background:#55718d;border-radius:8px}
+.sidebar-bottom{flex:0 0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:#071c34;border-top:1px solid #ffffff26}
+.sidebar-bottom .avatar{flex:0 0 34px}
+.sidebar-bottom>div:not(.avatar){flex:1 1 calc(100% - 54px);min-width:0;overflow:hidden}
+.sidebar-bottom>div:not(.avatar) b{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sidebar-bottom>div:not(.avatar) small{white-space:nowrap}
+.sidebar-bottom .logout-button{display:flex;align-items:center;justify-content:center;flex:1 0 100%;width:100%;min-height:38px;margin:2px 0 0;padding:9px 12px;border:1px solid #ffffff45;border-radius:8px;background:#ffffff16;color:#fff;font-size:12px;font-weight:700;letter-spacing:.2px;cursor:pointer}
+.sidebar-bottom .logout-button:hover{background:#dc3545;border-color:#dc3545;color:#fff}
+@media(max-height:650px){.brand{height:70px;flex:0 0 70px;padding:10px 16px}.side-label{padding-top:14px}.nav-item{padding:9px 11px}.sidebar-bottom{padding:8px 12px}}
+@media(max-width:700px){.sidebar{max-height:100dvh}.sidebar-bottom{gap:7px;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}.sidebar-bottom .logout-button{min-height:40px;font-size:13px}}
