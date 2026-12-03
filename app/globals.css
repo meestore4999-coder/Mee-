@@ -2055,3 +2055,13 @@ img,svg,video,canvas{max-width:100%}
 .mee-product-restore-dock small{color:#71839a;font-size:11px;font-weight:500}
 .mee-product-restore-dock>b{margin-left:auto;color:#155da0;font-size:18px}
 @media(max-width:520px){.mee-product-restore-dock{right:12px;bottom:12px;left:12px;width:calc(100% - 24px);min-width:0}.mee-product-modal-controls .mee-product-modal-minimize,.mee-product-modal-controls .mee-product-modal-close{width:34px;height:34px}}
+
+/* Billing workspace remains mounted in Shell while other routes are active. */
+.billing-persistent-current{height:calc(100dvh - 76px);min-height:0;overflow:hidden;padding:15px 22px 14px;max-width:1800px;margin:auto}
+.billing-persistent-current .mee-billing-page{height:100%;min-height:0}
+.billing-persistent-cache{height:0;min-height:0;overflow:visible;pointer-events:none}
+.billing-persistent-cache .mee-billing-page{position:static;height:0!important;min-height:0;max-height:none;overflow:visible;display:block}
+.billing-persistent-cache .mee-billing-page>:not(.mee-modal-backdrop):not(.mee-product-restore-dock){display:none!important}
+.billing-persistent-cache .mee-modal-backdrop,.billing-persistent-cache .mee-product-restore-dock{pointer-events:auto}
+.mee-billing-restore-dock-four{bottom:264px}
+.mee-billing-restore-dock-five{bottom:320px}
