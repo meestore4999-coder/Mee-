@@ -2042,3 +2042,16 @@ img,svg,video,canvas{max-width:100%}
 .sidebar-bottom .logout-button:hover{background:#dc3545;border-color:#dc3545;color:#fff}
 @media(max-height:650px){.brand{height:70px;flex:0 0 70px;padding:10px 16px}.side-label{padding-top:14px}.nav-item{padding:9px 11px}.sidebar-bottom{padding:8px 12px}}
 @media(max-width:700px){.sidebar{max-height:100dvh}.sidebar-bottom{gap:7px;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}.sidebar-bottom .logout-button{min-height:40px;font-size:13px}}
+
+
+/* Minimize and restore the full-screen Add/Edit Product form */
+.mee-product-modal-controls{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.mee-product-modal-controls .mee-product-modal-minimize,.mee-product-modal-controls .mee-product-modal-close{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:1px solid #cbd8e6;border-radius:9px;background:#fff;color:#17324f;font-size:24px;line-height:1;cursor:pointer}
+.mee-product-modal-controls .mee-product-modal-minimize{font-size:22px;font-weight:800}
+.mee-product-modal-controls button:disabled{opacity:.45;cursor:not-allowed}
+.mee-product-restore-dock{position:fixed;right:22px;bottom:22px;z-index:1200;display:flex;align-items:center;gap:12px;min-width:220px;padding:13px 16px;border:1px solid #b9cde2;border-radius:13px;background:#fff;color:#17324f;box-shadow:0 10px 35px #102a491f;text-align:left;font-weight:800;cursor:pointer}
+.mee-product-restore-dock>span:first-child{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#eaf2fb;color:#155da0;font-size:18px}
+.mee-product-restore-dock>span:nth-child(2){display:flex;flex-direction:column;gap:3px}
+.mee-product-restore-dock small{color:#71839a;font-size:11px;font-weight:500}
+.mee-product-restore-dock>b{margin-left:auto;color:#155da0;font-size:18px}
+@media(max-width:520px){.mee-product-restore-dock{right:12px;bottom:12px;left:12px;width:calc(100% - 24px);min-width:0}.mee-product-modal-controls .mee-product-modal-minimize,.mee-product-modal-controls .mee-product-modal-close{width:34px;height:34px}}
