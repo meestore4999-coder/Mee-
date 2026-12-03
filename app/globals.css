@@ -2065,3 +2065,11 @@ img,svg,video,canvas{max-width:100%}
 .billing-persistent-cache .mee-modal-backdrop,.billing-persistent-cache .mee-product-restore-dock{pointer-events:auto}
 .mee-billing-restore-dock-four{bottom:264px}
 .mee-billing-restore-dock-five{bottom:320px}
+
+/* Keep Products/Add Product and Category windows alive across module navigation. */
+.product-persistent-current{height:calc(100dvh - 66px);min-height:0;max-height:calc(100dvh - 66px);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;padding:clamp(10px,1.25vw,20px);}
+.product-persistent-current .mee-products-page{min-height:0!important;height:auto!important;max-height:none!important;overflow:visible!important;}
+.product-persistent-cache{height:0;min-height:0;overflow:visible;pointer-events:none;}
+.product-persistent-cache .mee-products-page{position:static;height:0!important;min-height:0!important;max-height:none!important;overflow:visible!important;display:block!important;}
+.product-persistent-cache .mee-products-page>:not(.mee-product-fullscreen-backdrop):not(.mee-category-modal-backdrop):not(.mee-product-restore-dock){display:none!important;}
+.product-persistent-cache .mee-product-fullscreen-backdrop,.product-persistent-cache .mee-category-modal-backdrop,.product-persistent-cache .mee-product-restore-dock{pointer-events:auto;}
