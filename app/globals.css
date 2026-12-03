@@ -2063,8 +2063,13 @@ img,svg,video,canvas{max-width:100%}
 .billing-persistent-cache .mee-billing-page{position:static;height:0!important;min-height:0;max-height:none;overflow:visible;display:block}
 .billing-persistent-cache .mee-billing-page>:not(.mee-modal-backdrop):not(.mee-product-restore-dock){display:none!important}
 .billing-persistent-cache .mee-modal-backdrop,.billing-persistent-cache .mee-product-restore-dock{pointer-events:auto}
-.mee-billing-restore-dock-four{bottom:264px}
-.mee-billing-restore-dock-five{bottom:320px}
+.billing-persistent-cache .mee-product-restore-dock{z-index:1800!important}
+.mee-product-restore-dock{z-index:1800!important}
+.mee-billing-restore-dock-one{bottom:22px}
+.mee-billing-restore-dock-two{bottom:88px}
+.mee-billing-restore-dock-three{bottom:154px}
+.mee-billing-restore-dock-four{bottom:220px}
+.mee-billing-restore-dock-five{bottom:286px}
 
 /* Keep Products/Add Product and Category windows alive across module navigation. */
 .product-persistent-current{height:calc(100dvh - 66px);min-height:0;max-height:calc(100dvh - 66px);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;padding:clamp(10px,1.25vw,20px);}
