@@ -2074,15 +2074,6 @@ img,svg,video,canvas{max-width:100%}
 /* Keep Products/Add Product and Category windows alive across module navigation. */
 .product-persistent-current{height:calc(100dvh - 66px);min-height:0;max-height:calc(100dvh - 66px);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;padding:clamp(10px,1.25vw,20px);}
 .product-persistent-current .mee-products-page{min-height:0!important;height:auto!important;max-height:none!important;overflow:visible!important;}
-<<<<<<< HEAD
-.product-persistent-cache{height:0;min-height:0;overflow:visible;pointer-events:none;}
-.product-persistent-cache .mee-products-page{position:static;height:0!important;min-height:0!important;max-height:none!important;overflow:visible!important;display:block!important;}
-.product-persistent-cache .mee-products-page>:not(.mee-product-fullscreen-backdrop):not(.mee-category-modal-backdrop):not(.mee-product-restore-dock){display:none!important;}
-.product-persistent-cache .mee-product-fullscreen-backdrop,.product-persistent-cache .mee-category-modal-backdrop,.product-persistent-cache .mee-product-restore-dock{pointer-events:auto;}
-
-/* Only the persistent mounted workspace renders on these routes; suppress Next's route-child slot to prevent duplicate pages. */
-.route-workspace-hidden{display:none!important}
-=======
 .product-persistent-cache{position:relative;height:0;min-height:0;max-height:0;overflow:visible;pointer-events:none;isolation:isolate;}
 .product-persistent-cache .mee-products-page{position:static;height:0!important;min-height:0!important;max-height:0!important;overflow:hidden!important;display:block!important;}
 .product-persistent-cache .mee-products-page>:not(.mee-product-fullscreen-backdrop):not(.mee-category-modal-backdrop):not(.mee-product-restore-dock){display:none!important;visibility:hidden!important;}
@@ -2509,4 +2500,3 @@ img,svg,video,canvas{max-width:100%}
   border:1px solid #0d58b4!important;
   box-shadow:0 3px 9px rgba(23,105,210,.16)!important;
 }
->>>>>>> a89742c (Update MEE software)
