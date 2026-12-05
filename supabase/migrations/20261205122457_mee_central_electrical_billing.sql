@@ -1,0 +1,2 @@
+-- Versioned placeholder migration entry created before the central billing schema was applied.
+-- The actual schema is defined in 20261205122539_mee_central_electrical_billing_schema.sql.

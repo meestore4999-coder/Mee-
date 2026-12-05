@@ -2074,6 +2074,7 @@ img,svg,video,canvas{max-width:100%}
 /* Keep Products/Add Product and Category windows alive across module navigation. */
 .product-persistent-current{height:calc(100dvh - 66px);min-height:0;max-height:calc(100dvh - 66px);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;padding:clamp(10px,1.25vw,20px);}
 .product-persistent-current .mee-products-page{min-height:0!important;height:auto!important;max-height:none!important;overflow:visible!important;}
+<<<<<<< HEAD
 .product-persistent-cache{height:0;min-height:0;overflow:visible;pointer-events:none;}
 .product-persistent-cache .mee-products-page{position:static;height:0!important;min-height:0!important;max-height:none!important;overflow:visible!important;display:block!important;}
 .product-persistent-cache .mee-products-page>:not(.mee-product-fullscreen-backdrop):not(.mee-category-modal-backdrop):not(.mee-product-restore-dock){display:none!important;}
@@ -2081,3 +2082,431 @@ img,svg,video,canvas{max-width:100%}
 
 /* Only the persistent mounted workspace renders on these routes; suppress Next's route-child slot to prevent duplicate pages. */
 .route-workspace-hidden{display:none!important}
+=======
+.product-persistent-cache{position:relative;height:0;min-height:0;max-height:0;overflow:visible;pointer-events:none;isolation:isolate;}
+.product-persistent-cache .mee-products-page{position:static;height:0!important;min-height:0!important;max-height:0!important;overflow:hidden!important;display:block!important;}
+.product-persistent-cache .mee-products-page>:not(.mee-product-fullscreen-backdrop):not(.mee-category-modal-backdrop):not(.mee-product-restore-dock){display:none!important;visibility:hidden!important;}
+.product-persistent-cache .mee-products-page .page-heading,
+.product-persistent-cache .mee-products-page .products-toolbar-panel,
+.product-persistent-cache .mee-products-page .stats-grid,
+.product-persistent-cache .mee-products-page .panel:not(.mee-product-fullscreen-backdrop):not(.mee-category-modal-backdrop){visibility:hidden!important;opacity:0!important;}
+.product-persistent-cache .mee-products-page .mee-product-restore-dock{visibility:visible!important;opacity:1!important;pointer-events:auto!important;}
+.product-persistent-cache .mee-product-fullscreen-backdrop,.product-persistent-cache .mee-category-modal-backdrop,.product-persistent-cache .mee-product-restore-dock{pointer-events:auto;}
+/* Minimized product/category windows must remain reachable while another route is active. */
+.product-persistent-cache .mee-product-restore-dock{position:fixed!important;right:22px!important;bottom:22px!important;z-index:2200!important;visibility:visible!important;opacity:1!important;}
+.product-persistent-cache .mee-product-fullscreen-backdrop,.product-persistent-cache .mee-category-modal-backdrop{z-index:2100!important;}
+
+/* Only the persistent mounted workspace renders on these routes; suppress Next's route-child slot to prevent duplicate pages. */
+.route-workspace-hidden{display:none!important}
+
+
+
+/* FINAL ROUTE-CHILD SUPPRESSION:
+   The global authenticated workspace rule sets .page-content{display:block!important}.
+   Its selector is more specific than .route-workspace-hidden, so route children were
+   still visible beside the persistent Products/Billing workspace during client navigation.
+   This selector deliberately outranks that global rule. */
+.app-shell>.main-area>.page-content.route-workspace-hidden{
+  display:none!important;
+  flex:none!important;
+  width:0!important;
+  height:0!important;
+  min-height:0!important;
+  max-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:hidden!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+}
+
+
+/* Minimized Product/Category windows stay as restore docks outside Products.
+   Their modal backdrops must never cover another module such as Barcode Generator. */
+.product-persistent-cache .mee-product-fullscreen-backdrop,
+.product-persistent-cache .mee-category-modal-backdrop,
+.product-persistent-cache .mee-product-modal-backdrop{
+  display:none!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+}
+.product-persistent-cache .mee-product-restore-dock{
+  position:fixed!important;
+  right:22px!important;
+  bottom:22px!important;
+  z-index:2200!important;
+  display:flex!important;
+  visibility:visible!important;
+  opacity:1!important;
+  pointer-events:auto!important;
+}
+
+
+/* Header quick actions: global shortcuts beside the MEE / current-page breadcrumb. */
+.topbar{gap:16px}
+.breadcrumb{flex:1;min-width:150px;white-space:nowrap}
+.header-quick-actions{display:flex;align-items:center;gap:9px;flex-shrink:0}
+.header-quick-btn{height:36px;padding:0 14px;border-radius:9px;border:1px solid #d8e3f1;background:#fff;color:#17416f;font-size:12px;font-weight:750;white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+.header-quick-btn:hover{background:#f1f6ff;border-color:#9bbce8;transform:translateY(-1px)}
+.header-create-bill{background:#1269d3;border-color:#1269d3;color:#fff}
+.header-create-bill:hover{background:#0c58b8;border-color:#0c58b8}
+@media(max-width:1100px){
+ .topbar{padding:0 18px;gap:10px}
+ .top-actions{gap:10px}
+ .header-quick-btn{padding:0 10px;font-size:11px}
+}
+@media(max-width:760px){
+ .topbar{height:auto;min-height:76px;flex-wrap:wrap;padding:10px 14px;row-gap:8px}
+ .breadcrumb{flex:1 1 100%;order:1}
+ .header-quick-actions{order:2}
+ .top-actions{order:3;margin-left:auto}
+ .header-quick-btn{height:32px}
+}
+
+
+/* ── MEE Storefront: Blue Luxury visual system ─────────────────────────── */
+.mee-shop-luxury{
+  --shop-ink:#102b4d;
+  --shop-muted:#71839a;
+  --shop-line:#e2eaf4;
+  --shop-blue:#1769d2;
+  --shop-blue-dark:#0d315d;
+  --shop-blue-soft:#edf5ff;
+  --shop-paper:#ffffff;
+  --shop-bg:#f4f8fd;
+  background:var(--shop-bg)!important;
+  color:var(--shop-ink)!important;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+.mee-shop-luxury .mee-shop-header{
+  min-height:78px;padding:12px clamp(20px,5vw,76px);
+  background:rgba(255,255,255,.96);border-bottom:1px solid var(--shop-line);
+  box-shadow:0 5px 24px rgba(20,54,91,.045);backdrop-filter:blur(18px);
+  gap:32px;
+}
+.mee-shop-luxury .mee-shop-logo{
+  width:44px;height:44px;border-radius:13px;
+  background:linear-gradient(145deg,#0d315d,#1769d2);
+  color:#fff;box-shadow:0 8px 20px rgba(23,105,210,.2);
+  letter-spacing:-.7px;
+}
+.mee-shop-luxury .mee-shop-brand b{font-size:16px;letter-spacing:-.35px;color:#102b4d}
+.mee-shop-luxury .mee-shop-brand small{font-size:10px;letter-spacing:.65px;text-transform:uppercase;color:#8293a9}
+.mee-shop-luxury .mee-shop-header nav{gap:28px}
+.mee-shop-luxury .mee-shop-header nav a,
+.mee-shop-luxury .mee-shop-store-actions a{font-size:12px;color:#60748e;transition:color .18s}
+.mee-shop-luxury .mee-shop-header nav a:hover{color:#1769d2}
+.mee-shop-luxury .mee-shop-cart{gap:14px;color:#657a94}
+.mee-shop-luxury .mee-shop-cart b{font-size:14px;color:#102b4d}
+.mee-shop-luxury .mee-shop-primary,
+.mee-shop-luxury .mee-shop-mobile-cart button{
+  background:linear-gradient(135deg,#247ce5,#125bb9);border:1px solid #1769d2;
+  border-radius:9px;padding:11px 17px;color:#fff;
+  box-shadow:0 8px 18px rgba(23,105,210,.2);font-size:11px;letter-spacing:.2px;
+}
+.mee-shop-luxury .mee-shop-primary:hover:not(:disabled){filter:brightness(1.06);transform:translateY(-1px)}
+.mee-shop-luxury .mee-shop-hero{
+  margin:24px clamp(16px,4vw,76px) 0;padding:clamp(30px,5vw,68px);
+  min-height:315px;border-radius:19px;
+  background:
+    radial-gradient(circle at 82% 16%,rgba(75,151,245,.34),transparent 31%),
+    radial-gradient(circle at 12% 100%,rgba(36,124,229,.2),transparent 38%),
+    linear-gradient(115deg,#0b2445 0%,#103765 55%,#14549a 100%);
+  box-shadow:0 20px 45px rgba(12,45,86,.15);
+}
+.mee-shop-luxury .mee-shop-kicker{color:#438de9;letter-spacing:2.2px;font-size:9px}
+.mee-shop-luxury .mee-shop-hero .mee-shop-kicker{color:#a9d0ff}
+.mee-shop-luxury .mee-shop-hero h1{
+  color:#fff;font-size:clamp(32px,4vw,53px);line-height:1.07;
+  letter-spacing:-1.8px;font-weight:680;
+}
+.mee-shop-luxury .mee-shop-hero h1 em{color:#9dc9ff}
+.mee-shop-luxury .mee-shop-hero p{color:#d1e0f3;font-size:13px;line-height:1.8;max-width:590px}
+.mee-shop-luxury .mee-shop-hero-tags span{
+  border:1px solid rgba(177,211,250,.28);background:rgba(255,255,255,.065);
+  color:#e8f2ff;border-radius:7px;padding:8px 11px;font-size:10px;
+}
+.mee-shop-luxury .mee-shop-art-card{
+  border:1px solid rgba(177,211,250,.42);border-radius:18px;
+  background:linear-gradient(145deg,rgba(255,255,255,.19),rgba(255,255,255,.045));
+  box-shadow:0 24px 65px rgba(0,0,0,.22);
+}
+.mee-shop-luxury .mee-shop-art-card>span{background:#dcecff;color:#14549a}
+.mee-shop-luxury .mee-shop-orbit{border-color:rgba(177,211,250,.32)}
+.mee-shop-luxury .mee-offer-ticker{
+  margin:14px clamp(16px,4vw,76px) 0;border:1px solid #dce9f8;
+  background:#edf5ff;color:#345b87;border-radius:9px;
+}
+.mee-shop-luxury .mee-offer-ticker-label{color:#1769d2}
+.mee-shop-luxury .mee-shop-toolbar{
+  margin:18px clamp(16px,4vw,76px) 0;padding:17px 19px;
+  border:1px solid var(--shop-line);border-radius:13px;background:#fff;
+  box-shadow:0 8px 25px rgba(20,54,91,.04);gap:16px;
+}
+.mee-shop-luxury .mee-shop-toolbar label span,
+.mee-shop-luxury .mee-shop-filter-select span{font-size:9px;letter-spacing:1.15px;text-transform:uppercase;color:#7f91a8;font-weight:800}
+.mee-shop-luxury .mee-shop-toolbar select,
+.mee-shop-luxury .mee-shop-toolbar input,
+.mee-shop-luxury .mee-shop-filter-select select,
+.mee-shop-luxury .mee-shop-sort select{
+  min-height:42px;border:1px solid #dfe8f3;border-radius:8px;
+  background:#fff;color:#263f5e;padding:0 13px;font-size:11px;
+  outline:none;transition:border-color .18s,box-shadow .18s;
+}
+.mee-shop-luxury .mee-shop-toolbar select:focus,
+.mee-shop-luxury .mee-shop-toolbar input:focus,
+.mee-shop-luxury .mee-shop-filter-select select:focus{border-color:#75a9e8;box-shadow:0 0 0 3px rgba(23,105,210,.11)}
+.mee-shop-luxury .mee-shop-store-actions span{font-size:10px;color:#8495aa}
+.mee-shop-luxury .mee-shop-category-panel{
+  margin:16px clamp(16px,4vw,76px) 0;padding:23px 24px;
+  border:1px solid var(--shop-line);border-radius:13px;background:#fff;
+  box-shadow:0 8px 25px rgba(20,54,91,.03);
+}
+.mee-shop-luxury .mee-shop-category-heading h2,
+.mee-shop-luxury .mee-shop-section-head h2{font-size:25px;letter-spacing:-.8px;color:#102f55;font-weight:680}
+.mee-shop-luxury .mee-shop-category-heading p,
+.mee-shop-luxury .mee-shop-section-head p{font-size:11px;color:#8192a8}
+.mee-shop-luxury .mee-shop-categories button{
+  border:1px solid #e4ecf6;background:#fff;border-radius:10px;
+  color:#526b89;transition:all .18s;min-height:78px;
+}
+.mee-shop-luxury .mee-shop-categories button:hover,
+.mee-shop-luxury .mee-shop-categories button.active{
+  border-color:#8db9ed;background:#f0f6ff;color:#1558a3;
+  box-shadow:0 7px 17px rgba(23,105,210,.08);
+}
+.mee-shop-luxury .mee-shop-category-icon{color:#347fce}
+.mee-shop-luxury .mee-shop-category-label{font-size:10px;font-weight:750}
+.mee-shop-luxury .mee-shop-subcategory-toolbar{border-top:1px solid #e9eff7;margin-top:20px;padding-top:17px}
+.mee-shop-luxury .mee-shop-subcategory-label b{font-size:11px;color:#294765}
+.mee-shop-luxury .mee-shop-subcategory-label small{font-size:9px;color:#8a9bb0}
+.mee-shop-luxury .mee-shop-subcategories button{
+  border:1px solid #e1eaf5;border-radius:30px;background:#fff;color:#637b97;
+  padding:8px 12px;font-size:10px;
+}
+.mee-shop-luxury .mee-shop-subcategories button.active,
+.mee-shop-luxury .mee-shop-subcategories button:hover{
+  background:#145daF;border-color:#145daf;color:#fff;
+}
+.mee-shop-luxury .mee-shop-section-head{
+  margin:32px clamp(16px,4vw,76px) 15px;align-items:end;
+}
+.mee-shop-luxury .mee-shop-section-head h2{margin:5px 0 4px}
+.mee-shop-luxury .mee-shop-sort{color:#7489a3;font-size:10px}
+.mee-shop-luxury .mee-shop-grid{
+  margin:0 clamp(16px,4vw,76px);gap:17px;
+  grid-template-columns:repeat(auto-fill,minmax(215px,1fr));
+}
+.mee-shop-luxury .mee-shop-product{
+  border:1px solid #e2eaf4;border-radius:12px;background:#fff;
+  box-shadow:0 5px 18px rgba(20,54,91,.035);transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.mee-shop-luxury .mee-shop-product:hover{
+  transform:translateY(-4px);border-color:#b6d1f0;
+  box-shadow:0 18px 32px rgba(20,54,91,.1);
+}
+.mee-shop-luxury .mee-shop-product-image{
+  height:205px;background:linear-gradient(145deg,#edf3fa,#f9fbfe);
+}
+.mee-shop-luxury .mee-shop-product-image img{padding:17px;mix-blend-mode:multiply}
+.mee-shop-luxury .mee-shop-product-tag{
+  top:11px;left:11px;border:1px solid #e1eaf5;background:rgba(255,255,255,.96);
+  color:#526e8e;border-radius:5px;padding:6px 8px;font-size:8px;letter-spacing:.25px;
+}
+.mee-shop-luxury .mee-shop-product-body{padding:16px}
+.mee-shop-luxury .mee-shop-sku{font-size:8px;letter-spacing:1.15px;color:#7893b2}
+.mee-shop-luxury .mee-shop-product-body h3{font-size:13px;line-height:1.4;color:#18395f;font-weight:700}
+.mee-shop-luxury .mee-shop-brand-name{color:#8193a8;font-size:9px}
+.mee-shop-luxury .mee-shop-product-body p{font-size:10px;color:#8292a5;line-height:1.65;min-height:34px}
+.mee-shop-luxury .mee-shop-product-foot{border-top:1px solid #edf1f6;padding-top:13px}
+.mee-shop-luxury .mee-shop-product-foot b{font-size:16px;color:#153b68}
+.mee-shop-luxury .mee-shop-product-foot small{font-size:9px;color:#8293a8}
+.mee-shop-luxury .mee-shop-product-foot button{
+  border:1px solid #1769d2;background:linear-gradient(135deg,#247ce5,#125bb9);color:#fff;border-radius:7px;
+  padding:9px 12px;font-size:10px;font-weight:800;transition:all .18s;
+}
+.mee-shop-luxury .mee-shop-product-foot button:hover:not(:disabled){background:#0d4f9e;border-color:#0d4f9e}
+.mee-shop-luxury .mee-shop-product-foot button:disabled{opacity:.38}
+.mee-shop-luxury .mee-shop-qty{border:1px solid #dce8f6;background:#f1f6fd;border-radius:7px;color:#365c86}
+.mee-shop-luxury .mee-shop-qty button{color:#1769d2}
+.mee-shop-luxury .mee-shop-footer{
+  margin:40px clamp(16px,4vw,76px) 0;border-top:1px solid #e2eaf4;
+  color:#8191a5;padding:22px 0;font-size:10px;
+}
+.mee-shop-luxury .mee-shop-footer b{color:#23476f;letter-spacing:.5px}
+.mee-shop-luxury .mee-shop-footer a{color:#1769d2}
+.mee-shop-luxury .mee-shop-error,.mee-shop-luxury .mee-shop-empty{
+  margin:18px clamp(16px,4vw,76px);border:1px solid #e2eaf4;border-radius:10px;
+  background:#fff;color:#687f99;padding:22px;font-size:12px;
+}
+@media(max-width:900px){
+ .mee-shop-luxury .mee-shop-header{flex-wrap:wrap;gap:14px}
+ .mee-shop-luxury .mee-shop-header nav{order:3;flex-basis:100%;gap:18px}
+ .mee-shop-luxury .mee-shop-cart{margin-left:auto}
+ .mee-shop-luxury .mee-shop-hero{grid-template-columns:1fr;min-height:0}
+ .mee-shop-luxury .mee-shop-hero-art{display:none}
+ .mee-shop-luxury .mee-shop-toolbar{display:grid;grid-template-columns:1fr 1fr}
+ .mee-shop-luxury .mee-shop-store-actions{grid-column:1/-1}
+ .mee-shop-luxury .mee-shop-grid{grid-template-columns:repeat(auto-fill,minmax(165px,1fr))}
+}
+@media(max-width:560px){
+ .mee-shop-luxury .mee-shop-header{padding:12px 16px}
+ .mee-shop-luxury .mee-shop-header nav{display:none}
+ .mee-shop-luxury .mee-shop-cart{gap:8px}
+ .mee-shop-luxury .mee-shop-cart>span{display:none}
+ .mee-shop-luxury .mee-shop-hero{margin:14px 12px 0;padding:25px 21px;border-radius:13px}
+ .mee-shop-luxury .mee-shop-hero h1{font-size:31px}
+ .mee-shop-luxury .mee-shop-toolbar{margin:12px 12px 0;padding:13px;grid-template-columns:1fr}
+ .mee-shop-luxury .mee-shop-category-panel{margin:12px;padding:16px}
+ .mee-shop-luxury .mee-shop-categories{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .mee-shop-luxury .mee-shop-section-head{margin:24px 12px 12px}
+ .mee-shop-luxury .mee-shop-grid{margin:0 12px;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .mee-shop-luxury .mee-shop-product-image{height:145px}
+ .mee-shop-luxury .mee-shop-product-body{padding:11px}
+ .mee-shop-luxury .mee-shop-product-foot{align-items:flex-start;flex-direction:column}
+ .mee-shop-luxury .mee-shop-product-foot button{width:100%}
+ .mee-shop-luxury .mee-shop-footer{margin:28px 14px 0}
+}
+
+
+/* Compact storefront hero: preserve the blue luxury look with less vertical height. */
+.mee-shop-luxury .mee-shop-hero{
+  min-height:245px;
+  padding:clamp(24px,3.6vw,46px);
+  margin-top:18px;
+  border-radius:17px;
+}
+.mee-shop-luxury .mee-shop-hero h1{
+  font-size:clamp(29px,3.35vw,44px);
+  line-height:1.08;
+  letter-spacing:-1.35px;
+}
+.mee-shop-luxury .mee-shop-hero p{
+  font-size:12px;
+  line-height:1.65;
+  max-width:540px;
+  margin-top:9px;
+}
+.mee-shop-luxury .mee-shop-hero-tags{gap:8px;margin-top:14px}
+.mee-shop-luxury .mee-shop-hero-tags span{padding:7px 10px;font-size:9px}
+.mee-shop-luxury .mee-shop-art-card{transform:scale(.88);transform-origin:center}
+@media(max-width:900px){
+ .mee-shop-luxury .mee-shop-hero{min-height:215px;padding:30px}
+ .mee-shop-luxury .mee-shop-hero h1{font-size:clamp(28px,4.5vw,38px)}
+}
+@media(max-width:560px){
+ .mee-shop-luxury .mee-shop-hero{min-height:0;padding:22px 19px;margin:14px 12px 0}
+ .mee-shop-luxury .mee-shop-hero h1{font-size:29px;letter-spacing:-.8px}
+ .mee-shop-luxury .mee-shop-hero p{font-size:11px;line-height:1.55}
+ .mee-shop-luxury .mee-shop-hero-tags{margin-top:12px;gap:6px}
+ .mee-shop-luxury .mee-shop-hero-tags span{padding:6px 8px;font-size:8px}
+}
+
+
+/* Final hero fit: allow the complete heading, description and feature chips to render. */
+.mee-shop-luxury .mee-shop-hero:not(.mee-shop-dynamic-hero){
+  height:auto!important;
+  min-height:230px!important;
+  padding:24px clamp(28px,3.6vw,48px)!important;
+  grid-template-columns:minmax(0,1.55fr) minmax(190px,.65fr);
+  align-items:center;
+  overflow:visible;
+}
+.mee-shop-luxury .mee-shop-hero:not(.mee-shop-dynamic-hero) h1{
+  font-size:clamp(30px,3vw,40px)!important;
+  line-height:1.06!important;
+  letter-spacing:-1.25px!important;
+  margin:9px 0!important;
+}
+.mee-shop-luxury .mee-shop-hero:not(.mee-shop-dynamic-hero) p{
+  max-width:560px;
+  font-size:11px!important;
+  line-height:1.55!important;
+  margin:7px 0 0!important;
+}
+.mee-shop-luxury .mee-shop-hero:not(.mee-shop-dynamic-hero) .mee-shop-hero-tags{
+  margin-top:11px!important;
+  gap:7px!important;
+}
+.mee-shop-luxury .mee-shop-hero:not(.mee-shop-dynamic-hero) .mee-shop-hero-tags span{
+  padding:6px 9px!important;
+  font-size:9px!important;
+  line-height:1.25;
+}
+.mee-shop-luxury .mee-shop-hero:not(.mee-shop-dynamic-hero) .mee-shop-hero-art{
+  height:165px!important;
+  min-height:0!important;
+}
+.mee-shop-luxury .mee-shop-hero:not(.mee-shop-dynamic-hero) .mee-shop-orbit.orbit-one{
+  width:205px;height:132px;
+}
+.mee-shop-luxury .mee-shop-hero:not(.mee-shop-dynamic-hero) .mee-shop-orbit.orbit-two{
+  width:164px;height:190px;
+}
+.mee-shop-luxury .mee-shop-hero:not(.mee-shop-dynamic-hero) .mee-shop-art-card{
+  transform:scale(.78);
+}
+@media(max-width:900px){
+ .mee-shop-luxury .mee-shop-hero:not(.mee-shop-dynamic-hero){
+   grid-template-columns:minmax(0,1fr) 150px;
+   min-height:210px!important;padding:22px 26px!important;
+ }
+ .mee-shop-luxury .mee-shop-hero:not(.mee-shop-dynamic-hero) h1{font-size:clamp(27px,4vw,35px)!important}
+ .mee-shop-luxury .mee-shop-hero:not(.mee-shop-dynamic-hero) .mee-shop-hero-art{height:145px!important}
+}
+@media(max-width:650px){
+ .mee-shop-luxury .mee-shop-hero:not(.mee-shop-dynamic-hero){
+   display:block;
+   min-height:0!important;
+   padding:22px 19px!important;
+ }
+ .mee-shop-luxury .mee-shop-hero:not(.mee-shop-dynamic-hero) h1{font-size:29px!important}
+ .mee-shop-luxury .mee-shop-hero:not(.mee-shop-dynamic-hero) .mee-shop-hero-art{display:none!important}
+}
+
+
+/* MEE application-wide interaction text: replace green hover text with brand navy blue.
+   Preserve white labels on solid primary/blue action buttons and sidebar navigation. */
+.main-area a:hover,
+.main-area a:hover *,
+.main-area button:not(.btn-primary):not(.primary-btn):not(.header-create-bill):not(.mee-shop-primary):not(.logout-button):hover,
+.main-area button:not(.btn-primary):not(.primary-btn):not(.header-create-bill):not(.mee-shop-primary):not(.logout-button):hover *,
+.main-area [role="button"]:hover,
+.main-area [role="button"]:hover *,
+.main-area [role="menuitem"]:hover,
+.main-area [role="menuitem"]:hover *,
+.main-area .clickable:hover,
+.main-area .clickable:hover *{
+  color:#0d315d!important;
+}
+
+
+/* Make the MEE Store cart/action strip visually distinct while scrolling. */
+.mee-shop-luxury .mee-shop-header{
+  position:sticky!important;
+  top:0!important;
+  z-index:80!important;
+  background:rgba(255,255,255,.985)!important;
+  border:1px solid #c9d9ec!important;
+  border-bottom:2px solid #1769d2!important;
+  box-shadow:0 8px 22px rgba(13,49,93,.12)!important;
+  isolation:isolate;
+}
+.mee-shop-luxury .mee-shop-header::after{
+  content:"";
+  position:absolute;
+  left:0;right:0;bottom:-2px;height:2px;
+  background:linear-gradient(90deg,#0d315d 0%,#1769d2 48%,#8dbcf0 100%);
+  pointer-events:none;
+}
+.mee-shop-luxury .mee-shop-cart{
+  border:1px solid #d7e4f3;
+  border-radius:11px;
+  padding:7px 9px;
+  background:#f7faff;
+}
+.mee-shop-luxury .mee-shop-primary{
+  border:1px solid #0d58b4!important;
+  box-shadow:0 3px 9px rgba(23,105,210,.16)!important;
+}
+>>>>>>> a89742c (Update MEE software)

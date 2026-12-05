@@ -24,7 +24,8 @@ export function createInvoicePdf(data: InvoicePdfData): Blob {
   ];
   for (const item of (d.items || [])) {
     const name = String(item.name || item.product_name_snapshot || 'Item');
-    lines.push(...wrap(`${name} | ${item.quantity} ${item.unit || ''} | Rs.${Number(item.unit_price || 0).toFixed(2)} | Rs.${Number(item.discount_amount || 0).toFixed(2)} | ${Number(item.tax_rate || 0)}% | Rs.${Number(item.line_total || 0).toFixed(2)}`, 92));
+    const sourceStore = item.source_store_name ? ` [${item.source_store_name}]` : '';
+    lines.push(...wrap(`${name}${sourceStore} | ${item.quantity} ${item.unit || ''} | Rs.${Number(item.unit_price || 0).toFixed(2)} | Rs.${Number(item.discount_amount || 0).toFixed(2)} | ${Number(item.tax_rate || 0)}% | Rs.${Number(item.line_total || 0).toFixed(2)}`, 92));
   }
   lines.push('', `Taxable value: Rs.${Number(d.subtotal || 0).toFixed(2)}`, `GST included: Rs.${Number(d.tax || 0).toFixed(2)}`, `Discount: Rs.${Number(d.discount || 0).toFixed(2)}`, `GRAND TOTAL: Rs.${Number(data.total_amount || d.total || 0).toFixed(2)}`, `Received: Rs.${Number(data.amount_paid || 0).toFixed(2)}`, ...(Number(data.balance_due || 0) > 0 ? [`Balance due: Rs.${Number(data.balance_due || 0).toFixed(2)}`] : []), '', 'Notes:', ...wrap(d.notes || '-', 92), '', 'Terms & Conditions:', ...wrap(data.terms_conditions || '', 92));
   const pages: string[][] = []; for (let i = 0; i < lines.length; i += 48) pages.push(lines.slice(i, i + 48));
