@@ -116,6 +116,11 @@ export default function Shell({ children }: { children: React.ReactNode }) {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.ctrlKey || event.altKey || event.metaKey) return;
       const target = event.target instanceof HTMLElement ? event.target : null;
+      // Product-entry barcode fields own their scanner keystrokes.
+      if (target?.closest('[data-mee-barcode-input]')) {
+        scannerRef.current = { buffer: '', startedAt: 0, lastAt: 0, target: null };
+        return;
+      }
       const state = scannerRef.current;
       const now = performance.now();
 
