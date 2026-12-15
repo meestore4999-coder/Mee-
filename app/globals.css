@@ -2500,3 +2500,15 @@ img,svg,video,canvas{max-width:100%}
   border:1px solid #0d58b4!important;
   box-shadow:0 3px 9px rgba(23,105,210,.16)!important;
 }
+
+/* Customer 360° modal */
+.mee-customer-modal-backdrop{position:fixed;inset:0;z-index:5000;background:rgba(8,22,42,.62);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:22px}
+.mee-customer-detail-modal{width:min(1220px,100%);max-height:calc(100vh - 44px);overflow:auto;margin:0!important;padding:24px!important;border:1px solid #dce6f2;border-radius:18px;background:#fff;box-shadow:0 28px 90px rgba(0,0,0,.28)}
+.mee-customer-detail-modal .panel-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}
+.mee-customer-modal-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mee-customer-modal-actions .btn{white-space:nowrap}
+.mee-customer-detail-modal .stats-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.mee-customer-detail-modal .ledger-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.mee-customer-detail-modal .ledger-summary>span{display:block;padding:13px;border:1px solid #e1eaf5;border-radius:10px;background:#f7faff;font-size:12px;line-height:1.8}
+@media(max-width:760px){.mee-customer-modal-backdrop{padding:0;align-items:stretch}.mee-customer-detail-modal{width:100%;max-height:100dvh;border-radius:0;padding:16px!important}.mee-customer-detail-modal .panel-heading{flex-direction:column}.mee-customer-modal-actions{width:100%}.mee-customer-modal-actions .btn{flex:1}.mee-customer-detail-modal .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mee-customer-detail-modal .table-wrap{max-width:100%;overflow-x:auto}}
+@media(max-width:390px){.mee-customer-detail-modal .stats-grid{grid-template-columns:1fr}}
